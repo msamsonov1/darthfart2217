@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>darthfart2217 | Futuristic Roblox Game Developer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron for futuristic headings, Inter for clean readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        neonCyan: '#00f3ff',
+                        neonPink: '#ff007f',
+                        cyberDark: '#05050d',
+                        cyberCard: '#0c0d1a',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                        'spin-reverse': 'spin 10s linear infinite reverse',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.7, transform: 'scale(1)' },
+                            '50%': { opacity: 1, transform: 'scale(1.03)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom futuristic scrollbar & grid effects */
+        body {
+            background-color: #05050d;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .retro-grid {
+            background-image: 
+                linear-gradient(to right, rgba(0, 243, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 0, 127, 0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+        }
+
+        .glow-cyan {
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.35), inset 0 0 10px rgba(0, 243, 255, 0.1);
+        }
+        
+        .glow-pink {
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.35), inset 0 0 10px rgba(255, 0, 127, 0.1);
+        }
+
+        .text-glow-cyan {
+            text-shadow: 0 0 12px rgba(0, 243, 255, 0.7);
+        }
+
+        .text-glow-pink {
+            text-shadow: 0 0 12px rgba(255, 0, 127, 0.7);
+        }
+
+        .glass-panel {
+            background: rgba(12, 13, 26, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-neonPink selection:text-white">
+
+    <!-- Background Ambient Grid & Orbs -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute inset-0 retro-grid"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[45vw] h-[45vw] bg-neonCyan/10 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[45vw] h-[45vw] bg-neonPink/10 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- Custom Toast Message Box (No alert()) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="glass-panel border-neonCyan/60 glow-cyan px-5 py-3 rounded-xl flex items-center gap-3">
+            <i data-lucide="check-circle" class="w-5 h-5 text-neonCyan"></i>
+            <span id="toast-message" class="text-sm font-medium text-white">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-neonCyan to-neonPink flex items-center justify-center p-[2px]">
+                    <div class="w-full h-full bg-cyberDark rounded-md flex items-center justify-center">
+                        <i data-lucide="zap" class="w-5 h-5 text-neonCyan group-hover:scale-110 transition-transform"></i>
+                    </div>
+                </div>
+                <span class="font-display font-bold tracking-wider text-lg text-white">
+                    DARTH<span class="text-neonPink">FART</span><span class="text-neonCyan text-sm font-medium">2217</span>
+                </span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#featured" class="hover:text-neonCyan transition-colors">Notable Games</a>
+                <a href="#analytics" class="hover:text-neonPink transition-colors">Ad Performance</a>
+                <a href="#studio" class="hover:text-white transition-colors">Studio Profile</a>
+            </nav>
+
+            <a href="https://www.roblox.com/share?code=874bd8703cbc344abeb88f08cf689104&type=ExperienceDetails&stamp=1798369504705" target="_blank" rel="noopener noreferrer"
+               class="px-4 py-2 rounded-lg bg-gradient-to-r from-neonCyan to-neonPink text-cyberDark font-display font-bold text-xs tracking-wider uppercase hover:opacity-90 transition-opacity shadow-lg shadow-neonPink/20 flex items-center gap-2">
+                <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                Play Neon Spin
+            </a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+
+        <!-- Hero Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Copy -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-neonCyan/30 text-neonCyan text-xs font-semibold tracking-wider uppercase">
+                        <span class="w-2 h-2 rounded-full bg-neonCyan animate-ping"></span>
+                        Roblox Game Developer & Creator
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
+                        BUILDING THE <br class="hidden sm:block">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonCyan via-white to-neonPink text-glow-cyan">
+                            NEXT-GEN ARENA
+                        </span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Welcome to the official hub for <strong class="text-white">darthfart2217</strong>. Crafting high-energy, neon-drenched multiplayer experiences on Roblox—engineered for fast-paced competition and unforgettable visuals.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="https://www.roblox.com/share?code=874bd8703cbc344abeb88f08cf689104&type=ExperienceDetails&stamp=1798369504705" target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-neonCyan text-cyberDark font-display font-bold text-sm tracking-wider uppercase hover:bg-white transition-all glow-cyan flex items-center justify-center gap-2">
+                            <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                            Launch Experience
+                        </a>
+                        <button onclick="copyShareLink()"
+                           class="w-full sm:w-auto px-7 py-3.5 rounded-xl glass-panel border-white/20 text-white font-medium text-sm hover:border-neonPink hover:text-neonPink transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="share-2" class="w-4 h-4"></i>
+                            Copy Game Link
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Interactive Neon Spinners Visual -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md aspect-square rounded-3xl glass-panel border border-white/10 p-6 flex flex-col items-center justify-center overflow-hidden glow-pink">
+                        <!-- Inner Grid Floor -->
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,0,127,0.18),transparent_70%)]"></div>
+                        
+                        <div class="relative z-10 text-center mb-4">
+                            <span class="font-display text-2xl sm:text-3xl font-black italic tracking-widest text-white text-glow-pink">
+                                NEON <span class="text-neonCyan text-glow-cyan">SPIN</span>
+                            </span>
+                        </div>
+
+                        <!-- Dual Animated SVG Spinning Tops -->
+                        <div class="relative z-10 flex items-center justify-center gap-4 sm:gap-6 my-4">
+                            <!-- Cyan Blade Top -->
+                            <div class="w-32 h-32 sm:w-36 sm:h-36 relative">
+                                <svg viewBox="0 0 120 120" class="w-full h-full animate-spin-slow drop-shadow-[0_0_15px_rgba(0,243,255,0.85)]">
+                                    <circle cx="60" cy="60" r="52" fill="none" stroke="#00f3ff" stroke-width="2" stroke-dasharray="18 8" opacity="0.8"/>
+                                    <path d="M60 12 L75 45 L108 60 L75 75 L60 108 L45 75 L12 60 L45 45 Z" fill="#00f3ff" fill-opacity="0.25" stroke="#00f3ff" stroke-width="3"/>
+                                    <circle cx="60" cy="60" r="18" fill="#05050d" stroke="#00f3ff" stroke-width="3"/>
+                                    <circle cx="60" cy="60" r="9" fill="#e2e8f0"/>
+                                </svg>
+                            </div>
+
+                            <!-- Pink Blade Top -->
+                            <div class="w-32 h-32 sm:w-36 sm:h-36 relative">
+                                <svg viewBox="0 0 120 120" class="w-full h-full animate-spin-reverse drop-shadow-[0_0_15px_rgba(255,0,127,0.85)]">
+                                    <circle cx="60" cy="60" r="52" fill="none" stroke="#ff007f" stroke-width="2" stroke-dasharray="20 6" opacity="0.8"/>
+                                    <path d="M60 10 L80 42 L110 60 L80 78 L60 110 L40 78 L10 60 L40 42 Z" fill="#ff007f" fill-opacity="0.25" stroke="#ff007f" stroke-width="3"/>
+                                    <circle cx="60" cy="60" r="18" fill="#05050d" stroke="#ff007f" stroke-width="3"/>
+                                    <circle cx="60" cy="60" r="9" fill="#e2e8f0"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 mt-2 flex items-center gap-2 text-xs text-slate-300 bg-black/40 px-4 py-1.5 rounded-full border border-white/10">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            Live on Roblox • Multiplayer Arena
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Featured Game Section -->
+        <section id="featured" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <i data-lucide="trophy" class="w-7 h-7 text-neonPink"></i>
+                        NOTABLE <span class="text-neonCyan">EXPERIENCE</span>
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-1">Flagship title engineered by darthfart2217.</p>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-3xl border border-white/10 overflow-hidden grid lg:grid-cols-12">
+                <div class="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-center space-y-5">
+                    <div class="inline-flex items-center gap-2 text-xs font-display font-bold tracking-widest text-neonPink uppercase">
+                        <i data-lucide="flame" class="w-4 h-4"></i> Flagship Release
+                    </div>
+                    <h3 class="font-display text-3xl sm:text-4xl font-black italic text-white">
+                        NEON <span class="text-neonPink text-glow-pink">SPIN</span>
+                    </h3>
+                    <p class="text-slate-300 leading-relaxed">
+                        Step into a synthwave cyberpunk stadium where custom neon blades collide! Clash against rivals in glowing arena battles, master high-speed spin physics, and dominate the leaderboard under the neon skyline.
+                    </p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-300 pt-2">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-neonCyan"></i> Neon Cyan & Pink Blades
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-neonCyan"></i> High-Speed Arena Combat
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-neonCyan"></i> Synthwave City Skyline
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-neonCyan"></i> Mobile & Desktop Ready
+                        </li>
+                    </ul>
+                    <div class="pt-4">
+                        <a href="https://www.roblox.com/share?code=874bd8703cbc344abeb88f08cf689104&type=ExperienceDetails&stamp=1798369504705" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-neonPink to-purple-600 text-white font-display font-bold text-xs tracking-wider uppercase hover:opacity-90 transition-all shadow-lg shadow-neonPink/25">
+                            Open on Roblox <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right visual showcase -->
+                <div class="lg:col-span-6 bg-gradient-to-br from-[#140a26] via-[#080d21] to-[#1a051d] p-8 flex items-center justify-center relative min-h-[280px]">
+                    <div class="absolute inset-0 retro-grid opacity-50"></div>
+                    <div class="relative z-10 text-center space-y-4">
+                        <div class="w-24 h-24 mx-auto rounded-2xl border-2 border-neonCyan/60 bg-cyberDark/80 flex items-center justify-center glow-cyan">
+                            <i data-lucide="orbit" class="w-12 h-12 text-neonCyan animate-spin-slow"></i>
+                        </div>
+                        <p class="font-display text-sm tracking-widest text-slate-300 uppercase">Arena Ready</p>
+                        <p class="text-xs text-slate-400 max-w-xs mx-auto">Click "Open on Roblox" to jump directly into the live experience link.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verified Roblox Ads Campaign Analytics Section -->
+        <section id="analytics" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <!-- 3 KPI Cards from Screenshot -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
+                <div class="glass-panel rounded-2xl p-6 border border-white/10 hover:border-neonPink/50 transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-slate-400 text-sm font-medium">Impressions</span>
+                        <i data-lucide="eye" class="w-4 h-4 text-neonPink"></i>
+                    </div>
+                    <div class="font-display text-3xl font-bold text-white">32.5k</div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 border border-white/10 hover:border-neonCyan/50 transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-slate-400 text-sm font-medium">Plays</span>
+                        <i data-lucide="play-circle" class="w-4 h-4 text-neonCyan"></i>
+                    </div>
+                    <div class="font-display text-3xl font-bold text-white">70</div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 border border-white/10 hover:border-neonPink/50 transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-slate-400 text-sm font-medium">Clicks</span>
+                        <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-neonPink"></i>
+                    </div>
+                    <div class="font-display text-3xl font-bold text-white">379</div>
+                </div>
+            </div>
+
+            <!-- Detailed Metrics Table -->
+            <div class="glass-panel rounded-2xl border border-white/10 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/10 text-xs font-display uppercase tracking-wider text-slate-400 bg-white/5">
+                                <th class="px-6 py-4"></th>
+                                <th class="px-6 py-4">Clicks</th>
+                                <th class="px-6 py-4">Plays</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5 text-sm">
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="px-6 py-4 font-semibold text-white flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-neonCyan"></span>
+                                    Neon Spin Promo
+                                </td>
+                                <td class="px-6 py-4 text-slate-200 font-medium">379</td>
+                                <td class="px-6 py-4 text-slate-200 font-medium">70</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Developer Studio Profile -->
+        <section id="studio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-20">
+            <div class="glass-panel rounded-3xl p-8 sm:p-10 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="space-y-2 text-center md:text-left">
+                    <h3 class="font-display text-2xl font-bold text-white">Ready to collide in the arena?</h3>
+                    <p class="text-slate-400 text-sm max-w-xl">
+                        Follow <strong class="text-white">darthfart2217</strong> on Roblox to catch upcoming blade skins, new futuristic arenas, and live tournaments in Neon Spin.
+                    </p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <a href="https://www.roblox.com/share?code=874bd8703cbc344abeb88f08cf689104&type=ExperienceDetails&stamp=1798369504705" target="_blank" rel="noopener noreferrer"
+                       class="px-6 py-3 rounded-xl bg-white text-cyberDark font-display font-bold text-xs tracking-wider uppercase hover:bg-neonCyan transition-colors">
+                        Play Now
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-8 text-center text-xs text-slate-500 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 <span class="text-slate-300 font-semibold">darthfart2217</span>. Futuristic Roblox Developer Portfolio.</p>
+            <p>Featured Experience: <span class="text-neonCyan">Neon Spin</span></p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Safe clipboard copy function using document.execCommand for iframe compatibility
+        function copyShareLink() {
+            const url = "https://www.roblox.com/share?code=874bd8703cbc344abeb88f08cf689104&type=ExperienceDetails&stamp=1798369504705";
+            const tempInput = document.createElement("input");
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showToast("Game link copied to clipboard!");
+            } catch (err) {
+                showToast("Failed to copy link.");
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Custom Toast Notification (replaces alert())
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toast-message");
+            toastMsg.textContent = message;
+            toast.classList.remove("hidden");
+            
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.remove("translate-y-4", "opacity-0");
+            }, 10);
+
+            // Auto hide after 3 seconds
+            setTimeout(() => {
+                toast.classList.add("translate-y-4", "opacity-0");
+                setTimeout(() => {
+                    toast.classList.add("hidden");
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
